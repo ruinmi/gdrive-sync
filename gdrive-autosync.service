@@ -1,0 +1,11 @@
+[Unit]
+Description=Trigger auto sync for Rclone WebUI (POST /api/run/all_enabled)
+After=rclone-webui.service
+Wants=rclone-webui.service
+
+[Service]
+Type=oneshot
+# 为了简洁用 curl；注意仅访问本机回环，不对外暴露
+ExecStart=/usr/bin/curl -fsS -X POST http://127.0.0.1:5000/api/run/all_enabled
+# 可选：把响应体打印到日志便于排查
+# ExecStart=/bin/sh -lc '/usr/bin/curl -fsS -X POST http://127.0.0.1:5000/api/run/all_enabled | /usr/bin/logger -t rclone-webui-autosync'

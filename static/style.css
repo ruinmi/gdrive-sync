@@ -1,0 +1,344 @@
+:root {
+    --bg: #0b0d10;
+    --panel: #12161b;
+    --muted: #8a94a6;
+    --text: #e6edf3;
+    --accent: #4ea1ff;
+    --accent-2: #7c4dff;
+    --danger: #ff5d5d;
+    --ok: #2ecc71;
+    --warn: #f5a524;
+    --border: #1f2630;
+    --chip: #1a2029;
+    --hover: #0f1318;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+:root[data-theme="light"] {
+    --bg: #f6f7fb;
+    --panel: #ffffff;
+    --muted: #5b6577;
+    --text: #0b0d10;
+    --accent: #2563eb;
+    --accent-2: #8b5cf6;
+    --danger: #e11d48;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --border: #e6e9f0;
+    --chip: #eef1f6;
+    --hover: #f3f5fa;
+    --shadow: 0 8px 24px rgba(2, 6, 23, .08);
+}
+
+@media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+        color-scheme: light;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: radial-gradient(1200px 600px at 100% -100px, rgba(78, 161, 255, .12), transparent 60%),
+        radial-gradient(1200px 600px at -10% 0, rgba(124, 77, 255, .10), transparent 60%),
+        var(--bg);
+    color: var(--text);
+    font: 14px/1.6 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+}
+
+.header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.h-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+h1 {
+    font-size: 20px;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: .3px;
+}
+
+.btn,
+button {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2));
+    color: #fff;
+    box-shadow: var(--shadow);
+}
+
+.btn.secondary {
+    background: var(--chip);
+    color: var(--text);
+    box-shadow: none;
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.btn.danger {
+    background: var(--danger);
+    color: #fff;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+
+.row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 6px;
+}
+
+input[type=text],
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--hover);
+    color: var(--text);
+}
+
+input[type=checkbox] {
+    transform: scale(1.1);
+}
+
+.table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+}
+
+.table thead th {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+.table tbody tr {
+    background: var(--hover);
+    border: 1px solid var(--border);
+}
+
+.table tbody td {
+    padding: 10px 8px;
+}
+
+.table tbody tr:hover {
+    background: rgba(78, 161, 255, .10);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: var(--chip);
+    color: var(--text);
+    font-weight: 600;
+}
+
+.badge.ok {
+    background: rgba(46, 204, 113, .12);
+    color: var(--ok);
+}
+
+.badge.err {
+    background: rgba(225, 29, 72, .12);
+    color: var(--danger);
+}
+
+.badge.mute {
+    background: var(--chip);
+    color: var(--muted);
+}
+
+.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+.help {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    cursor: pointer;
+}
+
+.toggle input {
+    display: none;
+}
+
+.toggle .knob {
+    width: 42px;
+    height: 24px;
+    border-radius: 999px;
+    position: relative;
+    background: var(--chip);
+    border: 1px solid var(--border);
+}
+
+.toggle .knob::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #fff;
+    transition: all .2s ease;
+}
+
+.toggle input:checked+.knob {
+    background: rgba(78, 161, 255, .35);
+    border-color: rgba(78, 161, 255, .55);
+}
+
+.toggle input:checked+.knob::after {
+    left: 20px;
+}
+
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    min-width: 260px;
+    max-width: min(360px, calc(100vw - 48px));
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: rgba(18, 22, 27, .9);
+    border: 1px solid rgba(255, 255, 255, .05);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease;
+    pointer-events: auto;
+}
+
+:root[data-theme="light"] .toast {
+    background: rgba(255, 255, 255, .95);
+    border-color: rgba(15, 23, 42, .08);
+}
+
+.toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.toast::before {
+    content: "";
+    width: 6px;
+    flex-shrink: 0;
+    border-radius: 4px;
+    background: var(--accent);
+    align-self: stretch;
+}
+
+.toast.toast-success::before {
+    background: var(--ok);
+}
+
+.toast.toast-error::before {
+    background: var(--danger);
+}
+
+.toast.toast-warning::before {
+    background: var(--warn);
+}
+
+.toast-body {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: pre-line;
+}
+
+.toast-close {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    padding: 0;
+    margin: 0;
+}
+
+.toast-close:hover,
+.toast-close:focus-visible {
+    color: var(--text);
+}
+
+.footer {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 24px;
+    font-size: 12px;
+}

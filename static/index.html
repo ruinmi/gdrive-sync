@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Rclone WebUI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link href="./style.css" rel="stylesheet" />
+</head>
+
+<body>
+    <div class="header">
+        <div class="h-group">
+            <h1>Rclone 备份 / 同步</h1>
+            <a class="btn secondary" href="./run.html">执行详情</a>
+        </div>
+        <div class="h-group">
+            <label class="toggle">
+                <input id="themeToggle" type="checkbox" />
+                <span class="knob"></span>
+            </label>
+            <button class="btn ghost" id="refreshBtn">刷新</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>设置</h3>
+        <div class="row">
+            <div style="flex:1;min-width:220px;">
+                <label>Rclone 配置用户名</label>
+                <input id="rclone_user" type="text" placeholder="root" />
+            </div>
+            <div style="flex:1;min-width:220px;">
+                <label>Rclone 远程名</label>
+                <input id="remote" type="text" placeholder="gdrive" />
+            </div>
+            <div style="flex:1;min-width:220px;">
+                <label>远程根目录</label>
+                <input id="remote_root" type="text" placeholder="backups" />
+            </div>
+            <div style="align-self:flex-end">
+                <button class="btn" id="btnSaveSettings">保存</button>
+            </div>
+        </div>
+        <div class="help">远程路径为 <span class="mono">remote:remote_root/&lt;basename&gt;</span></div>
+    </div>
+
+    <div class="card">
+        <h3>新增项目</h3>
+        <div class="row">
+            <div style="flex:1;min-width:180px;">
+                <label>项目名（可选）</label>
+                <input id="name" type="text" placeholder="我的照片备份" />
+            </div>
+            <div style="flex:3;min-width:320px;">
+                <label>本地路径（文件或目录，建议绝对路径）</label>
+                <input id="src_path" type="text" placeholder="/path/to/file_or_dir" />
+            </div>
+            <div style="flex:3;min-width:220px;">
+                <label>远程额外根路径</label>
+                <input id="additional_path" type="text" placeholder="path" />
+            </div>
+            <div style="flex:1;min-width:160px;">
+                <label>方式</label>
+                <select id="mode">
+                    <option value="copy">备份（copy）</option>
+                    <option value="sync">同步（sync）</option>
+                </select>
+            </div>
+            <div style="align-self:flex-end">
+                <button class="btn" id="btnAdd">加入列表</button>
+            </div>
+        </div>
+        <div class="help">“同步”会删除远端多余文件，请谨慎。</div>
+    </div>
+
+    <div class="card">
+        <h3>项目列表</h3>
+        <div class="help">可勾选多个一起执行；冲突/包含关系会在执行前校验。</div>
+        <table class="table" id="itemsTbl">
+            <thead>
+                <tr>
+                    <th style="width:40px;">选</th>
+                    <th>启用</th>
+                    <th>项目名</th>
+                    <th>本地路径</th>
+                    <th>远程额外根路径</th>
+                    <th>类型</th>
+                    <th>方式</th>
+                    <th style="width:120px;">操作</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div style="margin-top:12px; display:flex; gap:8px;">
+            <button class="btn" id="btnRun">校验并执行（勾选项）</button>
+            <button class="btn secondary" id="btnRunAll">执行所有启用项</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>最近执行</h3>
+        <table class="table" id="runsTbl">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>开始</th>
+                    <th>结束</th>
+                    <th>状态</th>
+                    <th>来源</th>
+                    <th>查看</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="footer">Rclone WebUI · Dark Mode · 无外部依赖</div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>

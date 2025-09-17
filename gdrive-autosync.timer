@@ -1,0 +1,15 @@
+[Unit]
+Description=Run auto sync for Rclone WebUI on a schedule
+
+[Timer]
+# 方案 A：每天 03:30 运行（服务器本地时区）
+OnCalendar=*-*-* 03:30:00
+# 方案 B（可替换）：每小时随机延迟内触发一次
+# OnCalendar=hourly
+# RandomizedDelaySec=15m
+
+# 系统重启期间错过的执行，开机后立即补一次
+Persistent=true
+
+[Install]
+WantedBy=timers.target

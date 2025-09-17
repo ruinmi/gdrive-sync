@@ -1,0 +1,25 @@
+[Unit]
+Description=Rclone WebUI (Flask + Gunicorn)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/gdrive-sync
+Environment="HOST=0.0.0.0" "PORT=5000" "PYTHONUNBUFFERED=1"
+ExecStart=/opt/gdrive-sync/venv/bin/gunicorn \
+  -w 2 -b 0.0.0.0:5000 app:APP \
+  --access-logfile /opt/gdrive-sync/server.log \
+  --error-logfile /opt/gdrive-sync/server.log \
+  --capture-output --log-level info
+UMask=007
+Restart=on-failure
+RestartSec=3
+# 建议限制资源（可选）
+# MemoryMax=500M
+# Nice=5
+
+[Install]
+WantedBy=multi-user.target

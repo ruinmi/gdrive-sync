@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh">
+
+<head>
+    <meta charset="utf-8">
+    <title>执行详情 - rclone WebUI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="./style.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="header">
+        <h1>执行详情</h1>
+        <a class="btn" href="./index.html">返回主页</a>
+    </div>
+
+    <div class="card">
+        <div class="row">
+            <div>
+                <label>Run ID</label>
+                <input id="runId" type="text" placeholder="输入执行ID，例如 1">
+            </div>
+            <div style="align-self:flex-end">
+                <button id="btnLoad">加载</button>
+            </div>
+            <div style="align-self:flex-end">
+                <button id="btnFollow">开始轮询</button>
+                <button id="btnStop">停止轮询</button>
+            </div>
+        </div>
+        <div class="help">在主页发起执行后，这里输入 Run ID 可查看进度与日志。</div>
+    </div>
+
+    <div class="card">
+        <h3>执行状态</h3>
+        <div>状态：<span id="runStatus">-</span></div>
+        <div>开始：<span id="startedAt">-</span></div>
+        <div>结束：<span id="endedAt">-</span></div>
+    </div>
+
+    <div class="card">
+        <h3>项目进度</h3>
+        <table id="runItemsTbl">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>本地路径</th>
+                    <th>方式</th>
+                    <th>状态</th>
+                    <th>日志</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>综合日志</h3>
+        <div id="logbox" class="mono"
+            style="white-space:pre-wrap;border:1px solid #eee;border-radius:8px;padding:10px;height:360px;overflow:auto;">
+        </div>
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
